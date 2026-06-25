@@ -1,6 +1,6 @@
 import React from 'react'
 import { useState } from 'react'
-import { ProSidebar, Menu, MenuItem } from "react-pro-sidebar"
+import { Sidebar, Menu, MenuItem } from "react-pro-sidebar"
 import { tokens } from "../../theme";
 import { Box, IconButton, Typography, useTheme } from "@mui/material"
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
@@ -17,10 +17,10 @@ import MenuOutlinedIcon from "@mui/icons-material/MenuOutlined";
 import MapOutlinedIcon from "@mui/icons-material/MapOutlined";
 
 
-const Sidebar = () => {
+const PageSidebar = () => {
   const theme = useTheme();
   const colors = tokens(theme.palette.mode);
-  const [isCollapsed, setCollapsed] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(false);
   const [selected, setSelected] = useState("Dasboard");
 
 
@@ -42,7 +42,7 @@ const Sidebar = () => {
     }}
     >
 
-<ProSidebar collapsed={isCollapsed}>
+<Sidebar collapsed={isCollapsed}>
   <Menu iconShape="square">
     {/* LOGO AND MENU ICON */}
     <MenuItem
@@ -77,10 +77,11 @@ const Sidebar = () => {
           alt='profile-user'
           width='100px'
           height='100px'
-          src={`../../assets/user.png`}
+          src={`../assets/user.jpg`}
           style={{ cursor: 'pointer', borderRadius: '50%' }}
           />
         </Box>
+
         <Box textAlign='center'>
           <Typography
             variant='h2'
@@ -90,6 +91,9 @@ const Sidebar = () => {
           >
             Rani
           </Typography>
+          <Typography variant="h5" color={colors.greenAccent[500]}>
+            Admin
+          </Typography>
         </Box>
       </Box>
     )}
@@ -97,10 +101,10 @@ const Sidebar = () => {
 
     </Box>
   </Menu>
-</ProSidebar>
+</Sidebar>
 
     </Box>
   )
 }
 
-export default Sidebar
+export default PageSidebar

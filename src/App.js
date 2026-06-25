@@ -1,6 +1,6 @@
 import Topbar from "./scenes/global/Topbar";
 import Dashboard from "./scenes/dashboard";
-import Sidebar from "./scenes/global/Sidebar"
+import PageSidebar from "./scenes/global/Sidebar"
 // import Team from "./scenes/team";
 // import Invoices from "./scenes/invoices";
 // import Contacts from "./scenes/contacts";
@@ -25,7 +25,7 @@ function App() {
       <ThemeProvider theme={theme}>
         <CssBaseline />
         <div className="App">
-          <Sidebar isSidebar={isSidebar} />
+          <PageSidebar isSidebar={isSidebar} />
           <main className="content">
             <Topbar isSidebar={setIsSidebar} />
               <Routes>
